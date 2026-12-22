@@ -4,7 +4,7 @@
 
 ### Overview
 
-Personal Expense tracker is a console-based app that lets you keep track of your expenses, so you can get an overview of your spending habits. It lets you record your expenses, and produces the accumulated cost so that you can have a track history as well as how much you've spent for a given time period. It is straightforward and easy to use and saves you the hassle of having to keep track of your spending habits in this fast-paced economy.
+Personal Expense Tracker is a console-based application that allows you to record your expenses, review your spending history and calculate your total expenditure. Its straightforward design makes it easy to monitor your spending habits and gain a better understanding of where your money goes.
 
 
 
@@ -24,25 +24,18 @@ Has a menu that lets you:
 2. Eclipse IDE
 
 
-
 ### Project Structure
 
-Project1A\_Personal\_Expense\_Tracker\_Console\_Version/
-
+```text
+Project1A_Personal_Expense_Tracker_Console_Version/
 ├── src/
-
 │   ├── Expense.java
-
 │   ├── ExpensesManager.java
-
-│   └── Main.java 
-
-│ 
-
+│   └── Main.java
+│
 ├── README.md
-
 └── .gitignore
-
+```
 
 
 ### How to Run
@@ -64,15 +57,19 @@ and the app runs in the console.
 
 
 ##### Challenges Encountered
-1. Ran into loop bugs, such as an infinity loop when trying to give the user a second chance because input was invalid.
-2. Had a hardtime using the scanner due to buffer clearence issues, which lead to exceptions or program crashing
+
+1. Encountered an infinite loop while attempting to give users another opportunity to enter valid input.
+2. Experienced difficulties handling user input with the Scanner class due to unconsumed input, resulting in unexpected behaviour and exceptions.
 
 ##### Lessons Learned
-1. The scanner clears the buffer when you use nextLine(). It does this by taking characters up to \n, as well as the \n, while others
-   such as nextInt(), nextFloat(), etc, just capture characters up to \n, and exlude it. The nextLine() is a neat trick to ensure the buffer is empty.
 
-2. If the buffer is not empty, then user input will not be invoked
+1. `nextLine()` consumes the remainder of the current line, including its line separator, but returns only the characters preceding the line separator.
 
+2. When invalid input is encountered by `nextFloat()`, an `InputMismatchException` is thrown, leaving the invalid token unconsumed. Catching the exception alone does not remove the offending token. Consequently, subsequent calls to `nextFloat()` encounter the same invalid token, resulting in an infinite loop if the input is never consumed.
+
+3. Token-based methods such as `nextInt()` and `nextFloat()` skip leading delimiters before reading the next token but leave trailing delimiters, including line separators, unconsumed. This can cause a subsequent call to `nextLine()` to return an empty string unexpectedly.
+
+4. To resolve the infinite loop, I used `nextLine()` in conjunction with `Float.parseFloat()`. This ensures that the input line is consumed before parsing is attempted. If parsing fails, the `NumberFormatException` is caught, allowing the loop to prompt the user for new input.
 
 ##### Limitations
 
