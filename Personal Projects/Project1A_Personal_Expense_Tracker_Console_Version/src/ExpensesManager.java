@@ -58,6 +58,7 @@ public class ExpensesManager {
 				Expense currentExpense = new Expense(name, cost); // create expense
 				expenses.add(currentExpense); // add expense to the list
 				System.out.println("Expense successfully added!");
+				System.out.println(" ");
 			}
 
 			catch (Exception ex) {
@@ -73,18 +74,22 @@ public class ExpensesManager {
 		if (this.expenses.size() == 0) {
 			System.out.println("List is currently, please enter expenses first");
 			System.out.println("Returning to menu...");
-			return;
+			System.out.println(" ");
 		} 
 		else {
 			System.out.println("Expenses List: ");
-			int total = 0;
+			float total = 0;
 			for (int i = 0; i < this.expenses.size(); i++) {
 				Expense currentExpense = expenses.get(i);
-				System.out.println((i + 1) + ". " + currentExpense.getName() + " R" + currentExpense.getAmount());
+				System.out.println((i + 1) + ". " + currentExpense.getName() + " - R" + currentExpense.getAmount());
 				total += currentExpense.getAmount();
 			}
 			System.out.println(" "); // Leave space for neatness
 			System.out.println("Total: R" + total);
+			System.out.println(" ");
+			
+			System.out.println("Press Enter to continue...");
+			Main.scanner.nextLine();
 		}
 
 	}
